@@ -25,7 +25,7 @@ export const Blogs = () => {
       </Helmet>
 
       {/* Hero Band */}
-      <section className="pt-32 pb-20 bg-brand-gradient text-white text-center">
+      <section className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-gradient text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
             Ideas that power modern smart homes
@@ -36,14 +36,14 @@ export const Blogs = () => {
         </div>
       </section>
 
-      <section className="py-16 bg-brand-50 dark:bg-navy-950">
+      <section className="py-12 sm:py-16 bg-brand-50 dark:bg-navy-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {loading ? (
             <CardGridSkeleton count={6} columns="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[16/10]" withLines />
           ) : (
             <>
               {/* Blog Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 {blogs.map((blog) => (
                   <Link
                     key={blog._id}

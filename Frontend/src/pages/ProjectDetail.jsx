@@ -39,7 +39,7 @@ export const ProjectDetail = () => {
 
   if (loading) {
     return (
-      <section className="pt-32 pb-20 bg-brand-50 dark:bg-navy-950">
+      <section className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-50 dark:bg-navy-950">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Skeleton className="h-4 w-24" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -61,7 +61,7 @@ export const ProjectDetail = () => {
 
   if (notFound || !project) {
     return (
-      <section className="pt-32 pb-20 bg-brand-50 dark:bg-navy-950 min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center px-4">
+      <section className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-50 dark:bg-navy-950 min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center px-4">
         <h1 className="text-2xl font-bold text-navy-950 dark:text-white">Project not found</h1>
         <button onClick={goBack} className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-300">
           <ArrowLeft className="w-4 h-4" />
@@ -87,7 +87,7 @@ export const ProjectDetail = () => {
         />
       </Helmet>
 
-      <section className="pt-32 pb-20 bg-brand-50 dark:bg-navy-950">
+      <section className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-50 dark:bg-navy-950">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <button onClick={goBack} className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-300">
             <ArrowLeft className="w-4 h-4" />

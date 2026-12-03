@@ -49,7 +49,7 @@ export const ProjectsAdmin = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-navy-950 dark:text-white">Projects</h1>
           <p className="text-sm text-navy-600 dark:text-brand-200/70 mt-1">{total} total</p>
@@ -64,7 +64,8 @@ export const ProjectsAdmin = () => {
       </div>
 
       <div className="rounded-2xl bg-white dark:bg-navy-900 border border-brand-500/10 shadow-lg overflow-hidden">
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[600px] text-sm">
             <thead className="bg-brand-50 dark:bg-navy-800 text-navy-700 dark:text-brand-100">
               <tr>
                 <th className="text-left px-4 py-3 font-semibold">Image</th>
@@ -114,6 +115,7 @@ export const ProjectsAdmin = () => {
             </tbody>
             )}
           </table>
+          </div>
           {!loading && projects.length === 0 && (
             <p className="p-6 text-center text-sm text-navy-600 dark:text-brand-200/70">No projects yet.</p>
           )}

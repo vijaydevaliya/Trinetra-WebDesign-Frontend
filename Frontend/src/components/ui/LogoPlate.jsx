@@ -35,15 +35,18 @@ const SIZE_CLASSES = {
   md: 'h-12 sm:h-14',
   lg: 'h-16 sm:h-20',
   xl: 'h-24 sm:h-32',
-  '2xl': 'h-32 sm:h-44 md:h-52'
+  '2xl': 'h-32 sm:h-44 md:h-52',
+  // sized to sit inside a circular ring (~40% of the ring) on every screen
+  ring: 'h-28 sm:h-32'
 };
 
 const IMG_HEIGHTS = {
-  sm: 'max-h-7 sm:max-h-8 max-w-[180px]',
-  md: 'max-h-10 sm:max-h-12 max-w-[200px]',
-  lg: 'max-h-14 sm:max-h-18 max-w-[270px]',
-  xl: 'max-h-20 sm:max-h-28 max-w-[340px] sm:max-w-[440px]',
-  '2xl': 'max-h-28 sm:max-h-40 md:max-h-48 max-w-[400px] sm:max-w-[550px]'
+  sm: 'max-h-7 sm:max-h-8 max-w-[min(100%,180px)]',
+  md: 'max-h-10 sm:max-h-12 max-w-[min(100%,200px)]',
+  lg: 'max-h-14 sm:max-h-[4.5rem] max-w-[min(100%,270px)]',
+  xl: 'max-h-20 sm:max-h-28 max-w-[min(100%,340px)] sm:max-w-[440px]',
+  '2xl': 'max-h-28 sm:max-h-40 md:max-h-48 max-w-[min(100%,400px)] sm:max-w-[550px]',
+  ring: 'max-h-28 sm:max-h-32 max-w-[160px] sm:max-w-[180px]'
 };
 
 export const LogoPlate = ({ logo = 'trinetra', size = 'md', className = '', onClick, forceGlow = false }) => {

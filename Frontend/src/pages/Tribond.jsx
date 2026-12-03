@@ -48,7 +48,7 @@ export const Tribond = () => {
   if (!company) return null;
 
   const customWidget = (
-    <div className="space-y-20">
+    <div className="space-y-14 sm:space-y-20">
       {/* 1. Mission, Vision & Core Values */}
       <div>
         <SectionHeading

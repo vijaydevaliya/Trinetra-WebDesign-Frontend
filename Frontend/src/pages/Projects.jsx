@@ -46,7 +46,7 @@ export const Projects = () => {
         />
       </Helmet>
 
-      <section className="pt-32 pb-20 bg-brand-50 dark:bg-navy-950">
+      <section className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-50 dark:bg-navy-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="Our Portfolio"
@@ -55,7 +55,7 @@ export const Projects = () => {
           />
 
           {/* Filter Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-12">
             {filterPills.map((cat) => {
               const value = cat._id === 'all' ? 'all' : cat.name;
               const isActive = activeCategory === value;
@@ -63,7 +63,7 @@ export const Projects = () => {
                 <button
                   key={cat._id}
                   onClick={() => setActiveCategory(value)}
-                  className={`px-5 py-2 rounded-full text-sm font-semibold border transition-all duration-300 ${
+                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-300 ${
                     isActive
                       ? 'bg-brand-500 text-white border-brand-500 shadow-lg shadow-brand-500/30'
                       : 'bg-transparent text-navy-700 dark:text-brand-100 border-brand-500/20 hover:border-brand-400/60 hover:text-brand-600 dark:hover:text-brand-300'
@@ -105,8 +105,10 @@ export const Projects = () => {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     )}
-                    <div className="absolute inset-0 flex items-center justify-center bg-navy-950/0 group-hover:bg-navy-950/60 transition-colors duration-300">
-                      <span className="px-4 text-center text-base sm:text-lg font-semibold text-white opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                    {/* Touch screens have no hover, so below lg the title is always
+                        shown on a bottom gradient; on desktop it reveals on hover. */}
+                    <div className="absolute inset-0 flex items-end lg:items-center justify-center pb-4 lg:pb-0 bg-gradient-to-t from-navy-950/75 via-navy-950/10 to-transparent lg:bg-none lg:bg-navy-950/0 lg:group-hover:bg-navy-950/60 transition-colors duration-300">
+                      <span className="px-4 text-center text-base sm:text-lg font-semibold text-white lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all duration-300">
                         {project.title}
                       </span>
                     </div>

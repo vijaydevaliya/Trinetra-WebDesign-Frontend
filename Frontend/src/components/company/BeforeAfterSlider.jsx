@@ -1,10 +1,23 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Sparkles, MoveHorizontal } from 'lucide-react';
 
 export const BeforeAfterSlider = () => {
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const [containerWidth, setContainerWidth] = useState(0);
   const containerRef = useRef(null);
+
+  // The "before" layer must stay exactly as wide as the container so it lines
+  // up with the "after" layer; track it so resizes / phone rotation keep it in sync.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => setContainerWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const handleMove = (clientX) => {
     if (!containerRef.current) return;
@@ -32,7 +45,7 @@ export const BeforeAfterSlider = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-brand-400" />
           <h4 className="text-sm font-bold uppercase tracking-wider text-navy-950 dark:text-white">
@@ -49,8 +62,9 @@ export const BeforeAfterSlider = () => {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
+        onTouchStart={handleTouchMove}
         onTouchMove={handleTouchMove}
-        className="relative w-full h-[360px] md:h-[480px] rounded-3xl overflow-hidden shadow-2xl border border-brand-500/30 select-none cursor-ew-resize"
+        className="relative w-full h-[280px] sm:h-[360px] md:h-[480px] rounded-3xl overflow-hidden shadow-2xl border border-brand-500/30 select-none cursor-ew-resize touch-none"
       >
         {/* AFTER Image Layer (Base Background) */}
         <div className="absolute inset-0 bg-navy-900">
@@ -73,7 +87,7 @@ export const BeforeAfterSlider = () => {
         >
           <div
             className="absolute top-0 bottom-0 left-0 h-full bg-slate-900"
-            style={{ width: containerRef.current ? containerRef.current.clientWidth : '100%' }}
+            style={{ width: containerWidth || '100%' }}
           >
             <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950" />
             {/* Raw blueprint grid vector */}
@@ -91,26 +105,26 @@ export const BeforeAfterSlider = () => {
         {/* Fixed labels — pinned to the outer container so both stay fully
             visible no matter where the slider is dragged, instead of living
             inside the clipped reveal layers. */}
-        <div className="absolute left-0 bottom-0 z-10 p-8 pointer-events-none space-y-2 text-left">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-200">
-            BEFORE (Raw Site Shell)
+        <div className="absolute left-0 bottom-0 z-10 p-3 sm:p-8 max-w-[46%] pointer-events-none space-y-1.5 sm:space-y-2 text-left">
+          <span className="inline-block px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-slate-700 text-slate-200">
+            BEFORE
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-300">
+          <h3 className="text-sm sm:text-xl md:text-2xl font-bold text-slate-300 leading-tight">
             Unfinished Concrete Structure
           </h3>
-          <p className="text-xs text-slate-400 max-w-md">
+          <p className="hidden sm:block text-xs text-slate-400 max-w-md">
             Raw brickwork, un-routed wiring, and bare concrete floor layout before spatial planning.
           </p>
         </div>
 
-        <div className="absolute right-0 bottom-0 z-10 p-8 pointer-events-none space-y-2 text-right">
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-brand-500 text-white shadow-lg">
-            AFTER (Vishwakarma Luxury Execution)
+        <div className="absolute right-0 bottom-0 z-10 p-3 sm:p-8 max-w-[46%] pointer-events-none space-y-1.5 sm:space-y-2 text-right">
+          <span className="inline-block px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-brand-500 text-white shadow-lg">
+            AFTER
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold text-white">
+          <h3 className="text-sm sm:text-xl md:text-2xl font-bold text-white leading-tight">
             Bespoke Modern Living Room & Lighting
           </h3>
-          <p className="text-xs text-brand-200/80 max-w-md ml-auto">
+          <p className="hidden sm:block text-xs text-brand-200/80 max-w-md ml-auto">
             Custom marine-ply wood paneling, ambient LED cove ceiling, and Italian marble flooring.
           </p>
         </div>

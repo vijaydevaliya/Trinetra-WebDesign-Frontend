@@ -18,8 +18,8 @@ export const About = () => {
         />
       </Helmet>
 
-      <div className="pt-32 pb-20 bg-brand-50 dark:bg-navy-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <div className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-50 dark:bg-navy-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
           {/* Header */}
           <SectionHeading
             badge="Corporate Overview"
@@ -45,15 +45,15 @@ export const About = () => {
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              <div className="p-8 rounded-3xl glass-card-light dark:glass-card-dark border border-brand-500/20 shadow-2xl space-y-6">
+              <div className="w-full p-5 sm:p-8 rounded-3xl glass-card-light dark:glass-card-dark border border-brand-500/20 shadow-2xl space-y-6">
                 <div className="flex items-center gap-4">
-                  <LogoPlate logo="trinetra" size="lg" />
-                  <div>
+                  <LogoPlate logo="trinetra" size="lg" className="flex-shrink-0" />
+                  <div className="min-w-0">
                     <h3 className="font-bold text-lg text-navy-950 dark:text-white">Trinetra Group HQ</h3>
                     <p className="text-xs text-brand-500 font-semibold">Incorporated 2018</p>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4 text-xs font-semibold text-navy-900 dark:text-brand-100 pt-2 border-t border-brand-200 dark:border-navy-800">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs font-semibold text-navy-900 dark:text-brand-100 pt-2 border-t border-brand-200 dark:border-navy-800">
                   <div className="flex items-center gap-2">
                     <Award className="w-4 h-4 text-brand-400" />
                     <span>ISO 9001 Certified</span>

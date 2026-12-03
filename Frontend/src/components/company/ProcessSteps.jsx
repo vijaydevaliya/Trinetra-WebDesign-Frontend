@@ -13,7 +13,7 @@ const APPLICATION_STEPS = [
 export const ProcessSteps = ({ steps = APPLICATION_STEPS, complianceTag = 'IS 15477 Compliant' }) => {
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {steps.map((s, idx) => (
           <motion.div
             key={idx}

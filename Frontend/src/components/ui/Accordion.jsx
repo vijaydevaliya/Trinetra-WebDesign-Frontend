@@ -7,7 +7,7 @@ export const AccordionItem = ({ title, children, isOpen, onToggle }) => {
     <div className="border-b border-brand-200 dark:border-navy-800 last:border-b-0">
       <button
         onClick={onToggle}
-        className="w-full py-5 text-left flex items-center justify-between gap-4 font-semibold text-base md:text-lg text-navy-950 dark:text-brand-50 hover:text-brand-600 dark:hover:text-brand-300 transition-colors"
+        className="w-full py-4 sm:py-5 text-left flex items-center justify-between gap-4 font-semibold text-base md:text-lg text-navy-950 dark:text-brand-50 hover:text-brand-600 dark:hover:text-brand-300 transition-colors"
       >
         <span>{title}</span>
         <motion.div
@@ -42,7 +42,7 @@ export const Accordion = ({ items = [] }) => {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <div className="rounded-2xl glass-card-light dark:glass-card-dark p-6 md:p-8 divide-y divide-brand-200 dark:divide-navy-800">
+    <div className="rounded-2xl glass-card-light dark:glass-card-dark p-4 sm:p-6 md:p-8 divide-y divide-brand-200 dark:divide-navy-800">
       {items.map((item, idx) => (
         <AccordionItem
           key={idx}

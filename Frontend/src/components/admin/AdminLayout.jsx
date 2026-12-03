@@ -110,7 +110,7 @@ export const AdminLayout = ({ children }) => {
           </span>
           <ThemeToggle />
         </div>
-        <main className="p-5 md:p-8">{children}</main>
+        <main className="p-4 sm:p-5 md:p-8">{children}</main>
       </div>
     </div>
   );

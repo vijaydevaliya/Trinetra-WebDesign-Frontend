@@ -6,12 +6,12 @@ export const DashboardPreview = () => {
   const [activeTab, setActiveTab] = useState('billing');
 
   return (
-    <div className="rounded-3xl glass-card-light dark:glass-card-dark p-6 sm:p-8 border border-brand-500/20 shadow-2xl space-y-6">
+    <div className="rounded-3xl glass-card-light dark:glass-card-dark p-4 sm:p-8 border border-brand-500/20 shadow-2xl space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-brand-200 dark:border-navy-800 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
-            <h3 className="text-xl font-bold text-navy-950 dark:text-white">
+            <span className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+            <h3 className="text-lg sm:text-xl font-bold text-navy-950 dark:text-white">
               Vasuki Live Society Command Center
             </h3>
           </div>
@@ -21,7 +21,7 @@ export const DashboardPreview = () => {
         </div>
 
         {/* Tab Controls */}
-        <div className="flex gap-1.5 p-1 bg-brand-100 dark:bg-navy-900 rounded-xl">
+        <div className="flex gap-1.5 p-1 bg-brand-100 dark:bg-navy-900 rounded-xl max-w-full overflow-x-auto">
           {[
             { id: 'billing', label: 'Collections' },
             { id: 'visitors', label: 'Gate Access' },
@@ -43,7 +43,7 @@ export const DashboardPreview = () => {
       </div>
 
       {/* Metric Cards Row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         {[
           { title: 'Total Units', value: '480 Units', icon: Users, change: '+100% Onboarded' },
           { title: 'MTD Collection', value: '₹ 18,45,000', icon: Receipt, change: '96.4% Reconciled' },
@@ -52,17 +52,17 @@ export const DashboardPreview = () => {
         ].map((m, i) => (
           <motion.div
             key={i}
-            className="p-4 rounded-2xl bg-brand-50 dark:bg-navy-900/80 border border-brand-500/15 hover:bg-brand-500/10 hover:border-brand-400/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-500/15 transition-all duration-300"
+            className="p-3 sm:p-4 rounded-2xl bg-brand-50 dark:bg-navy-900/80 border border-brand-500/15 hover:bg-brand-500/10 hover:border-brand-400/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-500/15 transition-all duration-300"
           >
-            <div className="flex items-center justify-between text-brand-600 dark:text-brand-400 mb-2">
-              <span className="text-xs font-medium text-navy-600 dark:text-brand-200/70">{m.title}</span>
-              <m.icon className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-1 text-brand-600 dark:text-brand-400 mb-2">
+              <span className="text-[11px] sm:text-xs font-medium text-navy-600 dark:text-brand-200/70">{m.title}</span>
+              <m.icon className="w-4 h-4 flex-shrink-0" />
             </div>
-            <div className="text-lg sm:text-xl font-bold text-navy-950 dark:text-white">
+            <div className="text-base sm:text-xl font-bold text-navy-950 dark:text-white">
               {m.value}
             </div>
             <div className="text-[10px] font-semibold text-emerald-500 dark:text-emerald-400 flex items-center gap-1 mt-1">
-              <TrendingUp className="w-3 h-3" />
+              <TrendingUp className="w-3 h-3 flex-shrink-0" />
               <span>{m.change}</span>
             </div>
           </motion.div>
@@ -70,8 +70,8 @@ export const DashboardPreview = () => {
       </div>
 
       {/* Interactive Animated Metric Visualization */}
-      <div className="p-6 rounded-2xl bg-brand-50 dark:bg-navy-900 text-navy-900 dark:text-white border border-brand-500/20 space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="p-4 sm:p-6 rounded-2xl bg-brand-50 dark:bg-navy-900 text-navy-900 dark:text-white border border-brand-500/20 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-sm font-bold text-navy-800 dark:text-brand-200 flex items-center gap-2">
             <Activity className="w-4 h-4 text-brand-500 dark:text-brand-400" />
             <span>Monthly Maintenance Collection Breakdown</span>
@@ -90,9 +90,9 @@ export const DashboardPreview = () => {
             { label: 'EV Charging Utility Invoices', pct: 100, amount: '₹1,50,000' },
           ].map((bar, idx) => (
             <div key={idx} className="space-y-1">
-              <div className="flex justify-between text-xs font-medium">
-                <span className="text-navy-700 dark:text-brand-100">{bar.label}</span>
-                <span className="text-brand-600 dark:text-brand-400 font-semibold">{bar.amount} ({bar.pct}%)</span>
+              <div className="flex justify-between gap-2 text-[11px] sm:text-xs font-medium">
+                <span className="text-navy-700 dark:text-brand-100 min-w-0">{bar.label}</span>
+                <span className="text-brand-600 dark:text-brand-400 font-semibold whitespace-nowrap flex-shrink-0">{bar.amount} ({bar.pct}%)</span>
               </div>
               <div className="w-full h-2.5 bg-brand-100 dark:bg-navy-950 rounded-full overflow-hidden">
                 <motion.div

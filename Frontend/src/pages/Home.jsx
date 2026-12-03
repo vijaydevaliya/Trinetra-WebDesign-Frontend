@@ -5,7 +5,6 @@ import { WhoWeAre } from '../components/sections/WhoWeAre';
 import { StatsCounter } from '../components/sections/StatsCounter';
 import { CompaniesGrid } from '../components/sections/CompaniesGrid';
 import { Marquee } from '../components/ui/Marquee';
-import { Testimonials } from '../components/sections/Testimonials';
 import { CTABand } from '../components/sections/CTABand';
 
 const CAPABILITIES = [
@@ -51,10 +50,7 @@ export const Home = () => {
         <Marquee items={CAPABILITIES} />
       </div>
 
-      {/* 7. Testimonials */}
-      <Testimonials />
-
-      {/* 8. Call to Action Band */}
+      {/* 7. Call to Action Band */}
       <CTABand />
     </>
   );

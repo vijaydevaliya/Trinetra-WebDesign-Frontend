@@ -8,7 +8,7 @@ import { SUBSIDIARIES } from '../../data/companies';
 
 export const CompaniesGrid = () => {
   return (
-    <section id="our-companies" className="py-24 bg-brand-50 dark:bg-navy-950 relative overflow-hidden">
+    <section id="our-companies" className="py-16 sm:py-24 bg-brand-50 dark:bg-navy-950 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Subsidiary Portfolio"
@@ -16,7 +16,7 @@ export const CompaniesGrid = () => {
           subtitle="Explore the specialized subsidiaries driving innovation in housing management, interior architecture, and construction materials."
         />
 
-        <div className="space-y-16 mt-16">
+        <div className="space-y-10 sm:space-y-16 mt-12 sm:mt-16">
           {SUBSIDIARIES.map((sub, idx) => {
             const isEven = idx % 2 === 0;
 
@@ -27,7 +27,7 @@ export const CompaniesGrid = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl glass-card-light dark:glass-card-dark p-8 md:p-12 border border-brand-500/20 shadow-xl"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center rounded-3xl glass-card-light dark:glass-card-dark p-5 sm:p-8 md:p-12 border border-brand-500/20 shadow-xl"
               >
                 {/* Logo & Visual Side - Borderless Clean Floating Logo */}
                 <div className={`lg:col-span-5 ${isEven ? 'lg:order-1' : 'lg:order-2'} flex flex-col items-center justify-center p-6 text-center relative`}>

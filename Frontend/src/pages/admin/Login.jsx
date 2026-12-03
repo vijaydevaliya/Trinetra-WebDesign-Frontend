@@ -33,7 +33,7 @@ export const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-brand-50 dark:bg-navy-950 px-4">
-      <div className="w-full max-w-sm p-8 rounded-2xl bg-white dark:bg-navy-900 border border-brand-500/10 shadow-xl">
+      <div className="w-full max-w-sm p-6 sm:p-8 rounded-2xl bg-white dark:bg-navy-900 border border-brand-500/10 shadow-xl">
         <div className="flex flex-col items-center mb-6">
           <LogoPlate logo="trinetra" size="lg" />
           <h1 className="mt-4 text-xl font-bold text-navy-950 dark:text-white">Admin Login</h1>

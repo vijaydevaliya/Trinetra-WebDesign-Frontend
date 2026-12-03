@@ -28,7 +28,7 @@ export const BlogDetail = () => {
 
   if (loading || !blog) {
     return (
-      <div className="pt-32 pb-20 bg-brand-50 dark:bg-navy-950 min-h-screen">
+      <div className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-50 dark:bg-navy-950 min-h-screen">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <Skeleton className="h-4 w-28" />
           <Skeleton className="h-3 w-20" />
@@ -53,7 +53,7 @@ export const BlogDetail = () => {
         <meta name="description" content={blog.excerpt} />
       </Helmet>
 
-      <article className="pt-32 pb-20 bg-brand-50 dark:bg-navy-950">
+      <article className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-50 dark:bg-navy-950">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/blogs"

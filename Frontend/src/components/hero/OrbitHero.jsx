@@ -195,15 +195,17 @@ export const OrbitHero = () => {
 
     // parent mark: sized by WIDTH, height derived from its true aspect ratio
     const coreW = mobile
-      ? Math.min(W * 0.5, 210)
+      ? Math.min(W * 0.42, H * 0.24, 190)
       : Math.max(180, Math.min(base * 0.2, 300));
     const coreH = coreW / arRef.current;
 
     // child badges: true circles, one shared diameter, logo contained inside
     const plateW = mobile
-      ? Math.min(W * 0.38, 165)
+      ? Math.min(W * 0.30, H * 0.18, 140)
       : Math.max(140, Math.min(base * 0.15, 220));
     const plateH = plateW;
+
+    const cy = mobile ? H * 0.44 : H * 0.5;
 
     // orbit radii, kept inside the viewport with the badge half-width in mind
     let Rx = Math.min(W * 0.36, 560);
@@ -213,12 +215,14 @@ export const OrbitHero = () => {
     // vertically, or orbiting badges cut straight through the logo text) and
     // a CEILING (must stay clear of the small eyebrow label above / scroll
     // hint below).
-    const vGap = mobile ? 20 : 32;
+    const vGap = mobile ? 16 : 32;
     const RyFloor = coreH / 2 + plateH / 2 + vGap;
-    const RyCeil = Math.max(RyFloor, H / 2 - plateH / 2 - (mobile ? 60 : 70));
+    const RyCeil = mobile
+      ? Math.max(RyFloor, Math.min(cy - plateH / 2 - 76, H - cy - plateH / 2 - 145))
+      : Math.max(RyFloor, H / 2 - plateH / 2 - 70);
     const Ry = Math.min(RyCeil, Math.max(RyFloor, Rx * 0.34));
 
-    return { coreW, coreH, plateW, plateH, Rx, Ry, cx: W / 2, cy: H * 0.5 };
+    return { coreW, coreH, plateW, plateH, Rx, Ry, cx: W / 2, cy };
   };
 
   /* ---------------------------------------------------------------- engine */
@@ -229,8 +233,11 @@ export const OrbitHero = () => {
     const ctx = cvs.getContext('2d');
     const s = S.current;
     s.textLightning = [];
+    s.seeded = false;
 
     const seed = () => {
+      const firstSeed = !s.seeded;
+      s.seeded = true;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = wrap.clientWidth;
       const H = wrap.clientHeight;
@@ -256,12 +263,17 @@ export const OrbitHero = () => {
         r: Math.random() * 1.6 + 0.4,
         cx, cy,
       }));
+      // Letters re-flow on resize, so their positions are always re-measured.
+      s.textPositions = null;
+
+      // Resizes (window resize, phone rotation) must not replay the blast:
+      // the explosion state is only reset on the very first seed.
+      if (!firstSeed) return;
       s.parts = [];
       s.rings = [];
       s.bangDone = false;
       s.lightning = null;
       s.textLightning = [];
-      s.textPositions = null;
       s.shakeAmp = 0;
     };
 
@@ -449,7 +461,15 @@ export const OrbitHero = () => {
             });
           };
           const allPos = [...collectPos(line1El), ...collectPos(line2El)];
-          if (allPos.length > 0) {
+          if (allPos.length > 0 && s.textLightning.length === allPos.length) {
+            // after a resize: keep each bolt's timing, just move it to the new letter spot
+            s.textPositions = allPos;
+            s.textLightning.forEach((lt, i) => {
+              lt.x = allPos[i].x;
+              lt.y = allPos[i].y;
+              lt.points = null;
+            });
+          } else if (allPos.length > 0) {
             s.textPositions = allPos;
             s.textLightning = allPos.map((pos, i) => ({
               x: pos.x, y: pos.y,
@@ -714,7 +734,7 @@ export const OrbitHero = () => {
       <div style={{
         position: 'absolute', inset: 0, zIndex: 10,
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end',
-        pointerEvents: 'none', padding: '0 24px clamp(64px,10vh,100px)',
+        pointerEvents: 'none', padding: '0 16px clamp(52px,8vh,96px)',
       }}>
 
         {/* Eyebrow badge */}
@@ -722,11 +742,12 @@ export const OrbitHero = () => {
           animationDelay: `${T_BANG + 0.22}s`,
           marginBottom: 'clamp(6px,1vh,12px)',
           display: 'inline-flex', alignItems: 'center', gap: '9px',
-          padding: '4px 14px', borderRadius: '100px',
+          padding: '4px 12px', borderRadius: '100px',
           border: '1px solid rgba(103,223,232,0.28)',
           background: 'rgba(103,223,232,0.06)', backdropFilter: 'blur(8px)',
-          fontSize: 'clamp(7px,0.55vw,9px)', letterSpacing: '0.5em',
+          fontSize: 'clamp(8px,2vw,10px)', letterSpacing: 'clamp(0.18em,0.35em,0.5em)',
           textTransform: 'uppercase', color: 'rgba(103,223,232,0.85)', opacity: 0,
+          maxWidth: '100%', textAlign: 'center',
         }}>
           <span className="tw-dot" style={{
             display: 'inline-block', width: 5, height: 5, borderRadius: '50%',

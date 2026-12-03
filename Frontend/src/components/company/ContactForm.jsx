@@ -30,9 +30,9 @@ export const ContactForm = ({ companyName = 'Trinetra Technoworld Group' }) => {
   };
 
   return (
-    <section id="inquiry" className="py-20 bg-brand-100/30 dark:bg-navy-900/60 relative">
+    <section id="inquiry" className="py-14 sm:py-20 bg-brand-100/30 dark:bg-navy-900/60 relative">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-8 sm:p-12 rounded-3xl glass-card-light dark:glass-card-dark border border-brand-500/20 shadow-2xl">
+        <div className="p-5 sm:p-8 md:p-12 rounded-3xl glass-card-light dark:glass-card-dark border border-brand-500/20 shadow-2xl">
           <div className="text-center space-y-3 mb-8">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-500/10 text-brand-600 dark:text-brand-300">
               <Sparkles className="w-3.5 h-3.5" />

@@ -27,7 +27,7 @@ export const Testimonials = () => {
   const current = TESTIMONIALS[currentIndex];
 
   return (
-    <section className="py-24 bg-brand-50 dark:bg-navy-950 relative overflow-hidden">
+    <section className="py-16 sm:py-24 bg-brand-50 dark:bg-navy-950 relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Client Endorsements"
@@ -48,11 +48,11 @@ export const Testimonials = () => {
               exit={{ opacity: 0, rotateY: -90, scale: 0.9 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               style={{ perspective: 1000 }}
-              className="p-8 sm:p-12 rounded-3xl glass-card-light dark:glass-card-dark border border-brand-500/20 shadow-2xl relative text-center"
+              className="p-6 sm:p-12 rounded-3xl glass-card-light dark:glass-card-dark border border-brand-500/20 shadow-2xl relative text-center"
             >
-              <Quote className="w-12 h-12 text-brand-500/30 mx-auto mb-6" />
+              <Quote className="w-10 h-10 sm:w-12 sm:h-12 text-brand-500/30 mx-auto mb-4 sm:mb-6" />
 
-              <p className="text-lg sm:text-xl font-medium text-navy-950 dark:text-brand-50 italic leading-relaxed">
+              <p className="text-base sm:text-xl font-medium text-navy-950 dark:text-brand-50 italic leading-relaxed">
                 "{current.quote}"
               </p>
 

@@ -16,8 +16,8 @@ export const Contact = () => {
         />
       </Helmet>
 
-      <div className="pt-32 pb-20 bg-brand-50 dark:bg-navy-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="pt-28 sm:pt-32 pb-14 sm:pb-20 bg-brand-50 dark:bg-navy-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
           <SectionHeading
             badge="Get in Touch"
             title="We Are Here to Power Your Next Project"
@@ -42,7 +42,7 @@ export const Contact = () => {
                 <p className="text-sm text-navy-700 dark:text-brand-200/80">{c.desc}</p>
                 <div className="space-y-1 text-xs font-semibold text-brand-600 dark:text-brand-300 pt-2 border-t border-brand-200 dark:border-navy-800">
                   <div>{c.phone}</div>
-                  <div>{c.email}</div>
+                  <div className="break-all">{c.email}</div>
                 </div>
               </div>
             ))}

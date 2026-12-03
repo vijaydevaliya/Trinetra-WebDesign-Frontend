@@ -31,7 +31,7 @@ const HIGHLIGHTS = [
 
 export const WhoWeAre = () => {
   return (
-    <section id="who-we-are" className="py-24 relative overflow-hidden bg-brand-50 dark:bg-navy-950">
+    <section id="who-we-are" className="py-16 sm:py-24 relative overflow-hidden bg-brand-50 dark:bg-navy-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="About Trinetra Technoworld"
@@ -39,11 +39,11 @@ export const WhoWeAre = () => {
           subtitle="Explore Our Comprehensive Range of Smart Home Services"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mt-8 sm:mt-12">
           {/* Left Column: Floating Parent Logo Plate with Rotating Dashed Accent Ring */}
           <div className="lg:col-span-5 flex items-center justify-center">
             <Reveal y={30}>
-              <div className="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+              <div className="relative mx-auto w-64 h-64 sm:w-80 sm:h-80 max-w-full flex items-center justify-center">
                 {/* Outer rotating dashed accent ring */}
                 <div className="absolute inset-0 rounded-full border-2 border-dashed border-brand-500/30 dark:border-brand-400/30 animate-spin-slow" />
 
@@ -54,9 +54,9 @@ export const WhoWeAre = () => {
                 <motion.div
                   animate={{ y: [-8, 8, -8] }}
                   transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative z-10 flex items-center justify-center p-4"
+                  className="relative z-10 flex items-center justify-center p-2 sm:p-4"
                 >
-                  <LogoPlate logo="trinetra-full" size="xl" />
+                  <LogoPlate logo="trinetra-full" size="ring" />
                 </motion.div>
               </div>
             </Reveal>
@@ -71,7 +71,7 @@ export const WhoWeAre = () => {
             </Reveal>
 
             <Reveal y={20} delay={0.2}>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {HIGHLIGHTS.map((item) => (
                   <div
                     key={item.title}

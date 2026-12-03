@@ -5,7 +5,7 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 
 export const CTABand = () => {
   return (
-    <section className="py-20 relative overflow-hidden bg-brand-gradient text-white">
+    <section className="py-14 sm:py-20 relative overflow-hidden bg-brand-gradient text-white">
       {/* Animated light shine sweep overlay */}
       <motion.div
         animate={{ x: ['-100%', '200%'] }}
@@ -19,7 +19,7 @@ export const CTABand = () => {
           <span>Transform Your Infrastructure</span>
         </span>
 
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
           Ready to Build Something Extraordinary Together?
         </h2>
 
@@ -28,12 +28,12 @@ export const CTABand = () => {
         </p>
 
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button to="/contact" size="lg" className="bg-white text-navy-950 hover:bg-brand-50 border-none shadow-2xl">
+          <Button to="/contact" size="lg" className="w-full sm:w-auto justify-center bg-white text-navy-950 hover:bg-brand-50 border-none shadow-2xl">
             <span>Schedule Corporate Consultation</span>
             <ArrowRight className="w-4 h-4" />
           </Button>
 
-          <Button to="/about" size="lg" className="bg-navy-950/40 text-white hover:bg-navy-950/60 border border-white/30 backdrop-blur-md">
+          <Button to="/about" size="lg" className="w-full sm:w-auto justify-center bg-navy-950/40 text-white hover:bg-navy-950/60 border border-white/30 backdrop-blur-md">
             Learn More About Group
           </Button>
         </div>

@@ -7,12 +7,12 @@ import { PARENT_COMPANY, SUBSIDIARIES } from '../../data/companies';
 
 export const Footer = () => {
   return (
-    <footer className="relative bg-brand-50 dark:bg-navy-950 text-navy-900 dark:text-white pt-20 pb-12 border-t border-brand-500/15 overflow-hidden">
+    <footer className="relative bg-brand-50 dark:bg-navy-950 text-navy-900 dark:text-white pt-14 sm:pt-20 pb-10 sm:pb-12 border-t border-brand-500/15 overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-64 bg-brand-500/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-12 mb-12 sm:mb-16">
           {/* Col 1: Group Info */}
           <div className="lg:col-span-2 space-y-6">
             <Link to="/" className="inline-block">
@@ -104,7 +104,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-brand-400 flex-shrink-0" />
-                <a href="mailto:support@trinetratechno.world" className="hover:text-navy-950 dark:hover:text-white transition-colors">support@trinetratechno.world</a>
+                <a href="mailto:support@trinetratechno.world" className="hover:text-navy-950 dark:hover:text-white transition-colors break-all">support@trinetratechno.world</a>
               </li>
             </ul>
           </div>
@@ -112,8 +112,8 @@ export const Footer = () => {
 
         {/* Bottom copyright */}
         <div className="pt-8 border-t border-brand-500/15 dark:border-navy-900 flex flex-col sm:flex-row items-center justify-between text-xs text-navy-500 dark:text-brand-200/60 gap-4">
-          <p>© {new Date().getFullYear()} Trinetra Technoworld Pvt Ltd. All rights reserved.</p>
-          <div className="flex gap-6">
+          <p className="text-center sm:text-left">© {new Date().getFullYear()} Trinetra Technoworld Pvt Ltd. All rights reserved.</p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <a href="#" className="hover:text-navy-950 dark:hover:text-white transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-navy-950 dark:hover:text-white transition-colors">Terms of Service</a>
             <a href="#" className="hover:text-navy-950 dark:hover:text-white transition-colors">Security Audit</a>

@@ -37,7 +37,7 @@ const ProductCard = ({ prod, idx }) => {
       transition={{ duration: 0.5, delay: idx * 0.1 }}
       className="rounded-3xl glass-card-light dark:glass-card-dark border border-brand-500/20 shadow-xl overflow-hidden flex flex-col md:flex-row md:min-h-[320px]"
     >
-      <div className="p-6 space-y-4 order-2 md:order-1 md:w-3/5">
+      <div className="p-4 sm:p-6 space-y-4 order-2 md:order-1 md:w-3/5">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div>
             <h3 className="text-xl font-bold text-navy-950 dark:text-white">{prod.name}</h3>
@@ -75,7 +75,7 @@ const ProductCard = ({ prod, idx }) => {
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous image"
-                className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-navy-950/60 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-navy-950/80"
+                className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-navy-950/60 text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity hover:bg-navy-950/80"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -83,7 +83,7 @@ const ProductCard = ({ prod, idx }) => {
                 type="button"
                 onClick={goNext}
                 aria-label="Next image"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-navy-950/60 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-navy-950/80"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-navy-950/60 text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity hover:bg-navy-950/80"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

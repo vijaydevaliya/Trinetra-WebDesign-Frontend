@@ -55,14 +55,14 @@ export const Navbar = () => {
             : 'py-5 border-b border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Left: Parent Logo Plate */}
-          <Link to="/" className="group flex items-center gap-3">
+          <Link to="/" className="group flex items-center gap-3 min-w-0 flex-shrink">
             <LogoPlate logo="trinetra" size="md" forceGlow />
           </Link>
 
           {/* Center Links (Desktop) */}
-          <nav className="hidden md:flex items-center gap-1 bg-navy-900/60 p-1.5 rounded-full border border-brand-500/15 backdrop-blur-sm">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-navy-900/60 p-1.5 rounded-full border border-brand-500/15 backdrop-blur-sm">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path || location.pathname.startsWith(`${link.path}/`) || (link.isDropdown && SUBSIDIARIES.some(s => s.route === location.pathname));
 
@@ -76,7 +76,7 @@ export const Navbar = () => {
                   >
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
-                      className={`relative px-4 py-2 text-sm font-semibold rounded-full flex items-center gap-1.5 transition-colors ${
+                      className={`relative px-3 xl:px-4 py-2 text-sm font-semibold rounded-full flex items-center gap-1.5 transition-colors ${
                         isActive
                           ? 'text-brand-300'
                           : 'text-brand-100 hover:text-brand-300'
@@ -135,7 +135,7 @@ export const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`relative px-4 py-2 text-sm font-semibold rounded-full transition-colors ${
+                  className={`relative px-3 xl:px-4 py-2 text-sm font-semibold rounded-full transition-colors ${
                     isActive
                       ? 'text-brand-300'
                       : 'text-brand-100 hover:text-brand-300'
@@ -155,15 +155,17 @@ export const Navbar = () => {
           </nav>
 
           {/* Right Action Controls */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <ThemeToggle forceDark />
-            <Button to="/contact" size="sm" variant="gradient">
-              Get Started
-            </Button>
+            <div className="hidden xl:block">
+              <Button to="/contact" size="sm" variant="gradient">
+                Get Started
+              </Button>
+            </div>
           </div>
 
           {/* Mobile Menu Toggle Button */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
             <ThemeToggle forceDark />
             <button
               onClick={() => setMobileNavOpen(!mobileNavOpen)}
