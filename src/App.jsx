@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HelmetProvider } from 'react-helmet-async';
-import { ThemeProvider } from './context/ThemeContext';
 import { Layout } from './components/layout/Layout';
 import { pageTransition } from './lib/motion';
 
@@ -30,7 +29,6 @@ export function App() {
 
   return (
     <HelmetProvider>
-      <ThemeProvider>
         <ScrollToTop />
         <Layout>
           <AnimatePresence mode="wait">
@@ -53,7 +51,6 @@ export function App() {
             </motion.div>
           </AnimatePresence>
         </Layout>
-      </ThemeProvider>
     </HelmetProvider>
   );
 }

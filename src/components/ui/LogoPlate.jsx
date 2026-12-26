@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 const LOGO_MAP = {
   trinetra: {
-    src: '/logos/main_logo (1).png',
+    src: '/logos/main-icon-light.png',
     alt: 'Trinetra Technoworld Pvt Ltd',
     title: 'TRINETRA TECHNOWORLD'
   },

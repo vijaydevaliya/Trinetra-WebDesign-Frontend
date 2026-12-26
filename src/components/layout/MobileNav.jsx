@@ -32,15 +32,15 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
           animate="open"
           exit="closed"
           variants={menuVariants}
-          className="fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-2xl text-white flex flex-col justify-between p-6 sm:p-10 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-white text-navy-900 flex flex-col justify-between p-6 sm:p-10 overflow-y-auto"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-navy-800 pb-6">
-            <LogoPlate logo="trinetra" size="md" forceGlow />
+          <div className="flex items-center justify-between border-b border-brand-500/15 pb-6">
+            <LogoPlate logo="trinetra" size="md" />
             <button
               onClick={onClose}
               aria-label="Close navigation"
-              className="p-2.5 rounded-full bg-navy-800 text-brand-300 border border-brand-500/20"
+              className="p-2.5 rounded-full bg-brand-50 text-navy-900 border border-brand-500/20"
             >
               <X className="w-6 h-6" />
             </button>
@@ -53,7 +53,7 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
                 to="/"
                 onClick={onClose}
                 className={`text-2xl font-bold transition-colors ${
-                  location.pathname === '/' ? 'text-brand-400' : 'text-white hover:text-brand-300'
+                  location.pathname === '/' ? 'text-brand-700' : 'text-navy-950 hover:text-brand-700'
                 }`}
               >
                 Home
@@ -61,7 +61,7 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-4">
-              <div className="text-xs font-semibold uppercase tracking-widest text-brand-400">
+              <div className="text-xs font-semibold uppercase tracking-widest text-brand-700">
                 Our Companies
               </div>
               <div className="grid gap-3 pl-2">
@@ -70,16 +70,16 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
                     key={sub.id}
                     to={sub.route}
                     onClick={onClose}
-                    className="flex items-center justify-between p-3.5 rounded-xl bg-navy-900/80 border border-brand-500/15 hover:border-brand-400/40"
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-brand-50 border border-brand-500/15 hover:border-brand-400/40"
                   >
                     <div className="flex items-center gap-3">
-                      <LogoPlate logo={sub.id} size="sm" forceGlow />
+                      <LogoPlate logo={sub.id} size="sm" />
                       <div>
-                        <div className="font-bold text-sm text-white">{sub.fullName}</div>
-                        <div className="text-xs text-brand-200/70">{sub.heroBadge}</div>
+                        <div className="font-bold text-sm text-navy-950">{sub.fullName}</div>
+                        <div className="text-xs text-navy-700">{sub.heroBadge}</div>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-brand-400" />
+                    <ArrowRight className="w-4 h-4 text-brand-700" />
                   </Link>
                 ))}
               </div>
@@ -90,7 +90,7 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
                 to="/about"
                 onClick={onClose}
                 className={`text-2xl font-bold transition-colors ${
-                  location.pathname === '/about' ? 'text-brand-400' : 'text-white hover:text-brand-300'
+                  location.pathname === '/about' ? 'text-brand-700' : 'text-navy-950 hover:text-brand-700'
                 }`}
               >
                 About Us
@@ -102,7 +102,7 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
                 to="/contact"
                 onClick={onClose}
                 className={`text-2xl font-bold transition-colors ${
-                  location.pathname === '/contact' ? 'text-brand-400' : 'text-white hover:text-brand-300'
+                  location.pathname === '/contact' ? 'text-brand-700' : 'text-navy-950 hover:text-brand-700'
                 }`}
               >
                 Contact
@@ -111,7 +111,7 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
           </div>
 
           {/* Footer Action */}
-          <motion.div variants={itemVariants} className="pt-6 border-t border-navy-800">
+          <motion.div variants={itemVariants} className="pt-6 border-t border-brand-500/15">
             <Button to="/contact" variant="gradient" size="lg" className="w-full justify-center">
               Talk to Us
             </Button>
