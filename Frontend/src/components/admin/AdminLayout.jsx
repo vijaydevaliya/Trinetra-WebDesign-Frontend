@@ -2,7 +2,6 @@ import React from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Package, FolderKanban, Newspaper, Tags, LogOut, Globe, Layers, Settings, Mail } from 'lucide-react';
 import { LogoPlate } from '../ui/LogoPlate';
-import { ThemeToggle } from '../ui/ThemeToggle';
 import { useAuth } from '../../context/AuthContext';
 
 const NAV_ITEMS = [
@@ -76,7 +75,6 @@ export const AdminLayout = ({ children }) => {
             <span className="font-bold text-navy-950 dark:text-white text-sm">Admin</span>
           </Link>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
             <button
               onClick={handleLogout}
               className="p-2 rounded-lg text-red-500 hover:bg-red-500/10"
@@ -108,7 +106,6 @@ export const AdminLayout = ({ children }) => {
           <span className="text-sm text-navy-600 dark:text-brand-200/70">
             Signed in as <span className="font-semibold text-navy-950 dark:text-white">{admin?.email}</span>
           </span>
-          <ThemeToggle />
         </div>
         <main className="p-4 sm:p-5 md:p-8">{children}</main>
       </div>

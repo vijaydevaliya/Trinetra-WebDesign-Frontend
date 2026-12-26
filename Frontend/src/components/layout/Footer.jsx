@@ -50,18 +50,22 @@ export const Footer = () => {
               Group Navigation
             </h3>
             <ul className="space-y-3.5 text-sm text-navy-600 dark:text-brand-200/80">
+              {/* Home page hidden for now
               <li>
                 <Link to="/" className="hover:text-navy-950 dark:hover:text-white transition-colors">Group Home</Link>
               </li>
+              */}
               <li>
                 <Link to="/about" className="hover:text-navy-950 dark:hover:text-white transition-colors">About Us</Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-navy-950 dark:hover:text-white transition-colors">Contact Group</Link>
               </li>
+              {/* Points to a section on the hidden home page
               <li>
                 <a href="#who-we-are" className="hover:text-navy-950 dark:hover:text-white transition-colors">Our Vision</a>
               </li>
+              */}
               <li>
                 <a href="#timeline" className="hover:text-navy-950 dark:hover:text-white transition-colors">Milestones</a>
               </li>

@@ -302,9 +302,16 @@ export const Vishwakarma = () => {
         </div>
       </div>
 
-      {/* 7. Before / After Reveal */}
+      {/* 7. Design plan vs finished smart home */}
       <div>
-        <BeforeAfterSlider />
+        <SectionHeading
+          badge="Home Automation"
+          title="From Design Plan to Smart Home"
+          subtitle="Lighting, curtains, blinds, and fans are planned into the interior from the start, so everything works together."
+        />
+        <div className="mt-10">
+          <BeforeAfterSlider />
+        </div>
       </div>
     </div>
   );
