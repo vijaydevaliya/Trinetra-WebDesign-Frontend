@@ -8,6 +8,10 @@
     overflow-x: hidden;
     max-width: 100%;
   }
+  /* clip, not hidden: hidden makes body a scroll container, which breaks position: sticky on the home page */
+  body {
+    overflow-x: clip;
+  }
 
   html {
     scroll-behavior: smooth;

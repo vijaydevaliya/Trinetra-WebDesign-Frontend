@@ -9,8 +9,7 @@ import { AdminLayout } from './components/admin/AdminLayout';
 import { ProtectedRoute } from './components/admin/ProtectedRoute';
 import { pageTransition } from './lib/motion';
 
-// Home page is hidden for now — a separate new home page will be added later.
-// import { Home } from './pages/Home';
+import { Home } from './pages/Home';
 import { Vasuki } from './pages/Vasuki';
 import { Vishwakarma } from './pages/Vishwakarma';
 import { Tribond } from './pages/Tribond';
@@ -81,18 +80,10 @@ const AdminApp = () => (
 );
 
 const MarketingApp = () => {
-  const currentLocation = useLocation();
-
-  // Home page is hidden for now, so "/" opens About instead. The redirect sits
-  // outside AnimatePresence so it can't interrupt the page transition.
-  // To bring a home page back: restore its route below, then remove
-  // isHiddenHome, the <Navigate> and this location override.
-  const isHiddenHome = currentLocation.pathname === '/';
-  const location = isHiddenHome ? { ...currentLocation, pathname: '/about' } : currentLocation;
+  const location = useLocation();
 
   return (
     <Layout>
-      {isHiddenHome && <Navigate to="/about" replace />}
       <ScrollToTop />
       <AnimatePresence mode="wait">
         <motion.div
@@ -103,8 +94,7 @@ const MarketingApp = () => {
           className="w-full"
         >
           <Routes location={location} key={location.pathname}>
-            {/* Home page hidden for now (see isHiddenHome above) */}
-            {/* <Route path="/" element={<Home />} /> */}
+            <Route path="/" element={<Home />} />
             <Route path="/vasuki" element={<Vasuki />} />
             <Route path="/vishwakarma" element={<Vishwakarma />} />
             <Route path="/tribond" element={<Tribond />} />

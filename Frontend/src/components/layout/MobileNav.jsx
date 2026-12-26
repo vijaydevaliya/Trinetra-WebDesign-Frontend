@@ -57,7 +57,6 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
 
           {/* Main Links */}
           <div className="flex-1 py-6 space-y-5">
-            {/* Home page hidden for now
             <motion.div variants={itemVariants}>
               <Link
                 to="/"
@@ -69,7 +68,6 @@ export const MobileNav = ({ isOpen, onClose, subsidiaries = [] }) => {
                 Home
               </Link>
             </motion.div>
-            */}
 
             <motion.div variants={itemVariants} className="space-y-3">
               <div className="text-xs font-semibold uppercase tracking-widest text-brand-700">

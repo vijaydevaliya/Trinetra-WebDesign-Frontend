@@ -33,7 +33,7 @@ export const Navbar = () => {
   }, [location.pathname]);
 
   const navLinks = [
-    // { name: 'Home', path: '/' }, // Home page hidden for now
+    { name: 'Home', path: '/' },
     { name: 'Companies', path: '#companies', isDropdown: true },
     { name: 'About', path: '/about' },
     { name: 'Products', path: '/products' },

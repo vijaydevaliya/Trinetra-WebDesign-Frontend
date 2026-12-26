@@ -4,6 +4,7 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    "!./src/home-automation/**", // styled by its own home.css
   ],
   theme: {
     extend: {
